@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="StudyAI 4-Step Study Workflow">
+  <rect width="1200" height="260" rx="20" fill="#0F172A" />
+  <text x="48" y="46" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="800">Focused Active-Recall Study Loop</text>
+  <text x="48" y="68" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">Four connected stages from raw lecture material to measurable retention</text>
+
+  <!-- Connector Line -->
+  <line x1="210" y1="158" x2="990" y2="158" stroke="#334155" stroke-width="2" stroke-dasharray="6 6" />
+
+  <!-- Step 1 -->
+  <rect x="48" y="96" width="256" height="132" rx="16" fill="#18181B" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="80" cy="128" r="15" fill="#059669" />
+  <text x="80" y="133" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="800">1</text>
+  <text x="106" y="133" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="700">Ingest Notes</text>
+  <text x="68" y="164" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="12.5">Upload PDFs up to 10 MB via</text>
+  <text x="68" y="183" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="12.5">unpdf parser or paste lecture text</text>
+  <rect x="68" y="198" width="96" height="18" rx="9" fill="#064E3B" />
+  <text x="116" y="211" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">PDF &amp; TEXT</text>
+
+  <!-- Step 2 -->
+  <rect x="330" y="96" width="256" height="132" rx="16" fill="#18181B" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="362" cy="128" r="15" fill="#059669" />
+  <text x="362" y="133" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="800">2</text>
+  <text x="388" y="133" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="700">Synthesize Guide</text>
+  <text x="350" y="164" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="12.5">Generate concise summary, key</text>
+  <text x="350" y="183" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="12.5">takeaways &amp; flip flashcards</text>
+  <rect x="350" y="198" width="112" height="18" rx="9" fill="#064E3B" />
+  <text x="406" y="211" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">AI / LOCAL NLP</text>
+
+  <!-- Step 3 -->
+  <rect x="612" y="96" width="256" height="132" rx="16" fill="#18181B" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="644" cy="128" r="15" fill="#F97316" />
+  <text x="644" y="133" text-anchor="middle" fill="#1A0E04" font-family="Inter, sans-serif" font-size="13" font-weight="800">3</text>
+  <text x="670" y="133" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="700">Practice Recall</text>
+  <text x="632" y="164" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="12.5">Focus-mode quizzes with 1–4</text>
+  <text x="632" y="183" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="12.5">shortcuts, timer &amp; explanations</text>
+  <rect x="632" y="198" width="104" height="18" rx="9" fill="#431407" />
+  <text x="684" y="211" text-anchor="middle" fill="#FB923C" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">ACTIVE QUIZ</text>
+
+  <!-- Step 4 -->
+  <rect x="894" y="96" width="258" height="132" rx="16" fill="#18181B" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="926" cy="128" r="15" fill="#10B981" />
+  <text x="926" y="133" text-anchor="middle" fill="#052E16" font-family="Inter, sans-serif" font-size="13" font-weight="800">4</text>
+  <text x="952" y="133" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="700">Track Mastery</text>
+  <text x="914" y="164" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="12.5">Monitor average scores, weekly</text>
+  <text x="914" y="183" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="12.5">trends, and daily study streaks</text>
+  <rect x="914" y="198" width="102" height="18" rx="9" fill="#064E3B" />
+  <text x="965" y="211" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">ANALYTICS</text>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" role="img" aria-label="StudyAI Full-Stack Architecture Diagram">
+  <rect width="1200" height="480" rx="22" fill="#0F172A" />
+  <text x="48" y="48" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="800">System Architecture</text>
+  <text x="48" y="72" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">End-to-end Next.js 16 App Router, Route Handlers, Proxy Protection, AI Pipeline, and Persistent Storage</text>
+
+  <!-- Layer 1: Client UI -->
+  <rect x="48" y="106" width="248" height="328" rx="18" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+  <rect x="68" y="126" width="108" height="24" rx="12" fill="#064E3B" />
+  <text x="122" y="142" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="700">FRONTEND UI</text>
+  <text x="68" y="174" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="16" font-weight="700">React 19 + Tailwind v4</text>
+  <g font-family="Inter, sans-serif" font-size="12.5" fill="#CBD5E1">
+    <rect x="68" y="194" width="208" height="36" rx="10" fill="#0F172A" />
+    <text x="84" y="216">Landing &amp; Auth Flows</text>
+    <rect x="68" y="240" width="208" height="36" rx="10" fill="#0F172A" />
+    <text x="84" y="262">Dashboard &amp; Library Search</text>
+    <rect x="68" y="286" width="208" height="36" rx="10" fill="#0F172A" />
+    <text x="84" y="308">PDF / Text Upload Studio</text>
+    <rect x="68" y="332" width="208" height="36" rx="10" fill="#0F172A" />
+    <text x="84" y="354">Flashcards &amp; Focus Quiz</text>
+    <rect x="68" y="378" width="208" height="36" rx="10" fill="#0F172A" />
+    <text x="84" y="400">Recharts Progress &amp; Profile</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="296" y1="270" x2="344" y2="270" stroke="#10B981" stroke-width="2.5" />
+  <polygon points="344,264 356,270 344,276" fill="#10B981" />
+
+  <!-- Layer 2: Proxy & API -->
+  <rect x="356" y="106" width="248" height="328" rx="18" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+  <rect x="376" y="126" width="132" height="24" rx="12" fill="#431407" />
+  <text x="442" y="142" text-anchor="middle" fill="#FB923C" font-family="Inter, sans-serif" font-size="11" font-weight="700">NEXT.JS 16 EDGE/API</text>
+  <text x="376" y="174" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="16" font-weight="700">Proxy &amp; Route Handlers</text>
+  <g font-family="Inter, sans-serif" font-size="12.5" fill="#CBD5E1">
+    <rect x="376" y="194" width="208" height="36" rx="10" fill="#0F172A" />
+    <text x="392" y="216">src/proxy.ts Route Guard</text>
+    <rect x="376" y="240" width="208" height="36" rx="10" fill="#0F172A" />
+    <text x="392" y="262">/api/auth/* (scrypt + HMAC)</text>
+    <rect x="376" y="286" width="208" height="36" rx="10" fill="#0F172A" />
+    <text x="392" y="308">/api/documents/* (PDF/Text)</text>
+    <rect x="376" y="332" width="208" height="36" rx="10" fill="#0F172A" />
+    <text x="392" y="354">/api/quizzes/[id]/submit</text>
+    <rect x="376" y="378" width="208" height="36" rx="10" fill="#0F172A" />
+    <text x="392" y="400">/api/stats, /results, /profile</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="604" y1="270" x2="652" y2="270" stroke="#10B981" stroke-width="2.5" />
+  <polygon points="652,264 664,270 652,276" fill="#10B981" />
+
+  <!-- Layer 3: Services -->
+  <rect x="664" y="106" width="248" height="328" rx="18" fill="#1E293B" stroke="#334155" stroke-width="1.5" />
+  <rect x="684" y="126" width="126" height="24" rx="12" fill="#064E3B" />
+  <text x="747" y="142" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="700">CORE SERVICES</text>
+  <text x="684" y="174" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="16" font-weight="700">PDF, AI &amp; Security</text>
+  <g font-family="Inter, sans-serif" font-size="12.5" fill="#CBD5E1">
+    <rect x="684" y="194" width="208" height="50" rx="10" fill="#0F172A" />
+    <text x="700" y="216" fill="#FFFFFF" font-weight="600">unpdf Text Extractor</text>
+    <text x="700" y="234" fill="#94A3B8" font-size="11">10MB + %PDF header validation</text>
+
+    <rect x="684" y="256" width="208" height="74" rx="10" fill="#0F172A" />
+    <text x="700" y="278" fill="#FFFFFF" font-weight="600">Multi-Provider AI Engine</text>
+    <text x="700" y="297" fill="#34D399" font-size="11">1. Gemini API (optional)</text>
+    <text x="700" y="314" fill="#34D399" font-size="11">2. OpenAI API (optional)</text>
+
+    <rect x="684" y="342" width="208" height="72" rx="10" fill="#0F172A" />
+    <text x="700" y="364" fill="#FFFFFF" font-weight="600">Zero-Config Local NLP</text>
+    <text x="700" y="383" fill="#94A3B8" font-size="11">Deterministic salience ranking,</text>
+    <text x="700" y="400" fill="#94A3B8" font-size="11">flashcards &amp; 5-question MCQs</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="912" y1="270" x2="960" y2="270" stroke="#10B981" stroke-width="2.5" />
+  <polygon points="960,264 972,270 960,276" fill="#10B981" />
+
+  <!-- Layer 4: Persistence -->
+  <rect x="972" y="106" width="180" height="328" rx="18" fill="#1E293B" stroke="#10B981" stroke-opacity="0.5" stroke-width="1.5" />
+  <rect x="992" y="126" width="112" height="24" rx="12" fill="#064E3B" />
+  <text x="1048" y="142" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-size="11" font-weight="700">STORAGE</text>
+  <text x="992" y="174" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="16" font-weight="700">Atomic JSON DB</text>
+  <g font-family="Inter, sans-serif" font-size="12" fill="#CBD5E1">
+    <rect x="992" y="198" width="140" height="32" rx="8" fill="#0F172A" />
+    <text x="1006" y="218">users</text>
+    <rect x="992" y="238" width="140" height="32" rx="8" fill="#0F172A" />
+    <text x="1006" y="258">documents</text>
+    <rect x="992" y="278" width="140" height="32" rx="8" fill="#0F172A" />
+    <text x="1006" y="298">quizzes</text>
+    <rect x="992" y="318" width="140" height="32" rx="8" fill="#0F172A" />
+    <text x="1006" y="338">results</text>
+    <rect x="992" y="358" width="140" height="32" rx="8" fill="#0F172A" />
+    <text x="1006" y="378">notifications</text>
+    <rect x="992" y="398" width="140" height="24" rx="8" fill="#064E3B" />
+    <text x="1062" y="414" text-anchor="middle" fill="#D1FAE5" font-size="10.5" font-weight="700">Locked Atomic Writes</text>
+  </g>
+</svg>

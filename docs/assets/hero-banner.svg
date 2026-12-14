@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="StudyAI Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091512" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#064E3B" />
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="340" rx="24" fill="url(#bgGrad)" />
+  <rect width="1200" height="340" rx="24" fill="url(#grid)" />
+
+  <!-- Subtle Glow -->
+  <circle cx="980" cy="70" r="190" fill="#10B981" fill-opacity="0.12" />
+  <circle cx="160" cy="300" r="160" fill="#F97316" fill-opacity="0.08" />
+
+  <!-- Brand Emblem -->
+  <rect x="64" y="56" width="56" height="56" rx="14" fill="url(#emeraldGrad)" />
+  <path d="M82 72h18c3 0 5 2 5 5v20c0-2-2-3-5-3H82V72zm22 0h-18c-3 0-5 2-5 5v20c0-2 2-3 5-3h18V72z" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" />
+  <path d="M92 73v21" stroke="#FFFFFF" stroke-width="2.2" />
+
+  <text x="136" y="84" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.5">
+    Study<tspan fill="#34D399">AI</tspan>
+  </text>
+  <text x="136" y="106" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="500">
+    AI-Powered Study Companion · Full-Stack Next.js 16 Application
+  </text>
+
+  <!-- Main Headline -->
+  <text x="64" y="168" fill="#F8FAFC" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.8">
+    Turn Your Notes Into Knowledge.
+  </text>
+  <text x="64" y="204" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400">
+    Upload PDFs or paste lecture notes to generate summaries, interactive flashcards,
+  </text>
+  <text x="64" y="228" fill="#CBD5E1" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="400">
+    adaptive quizzes, and real-time progress analytics in seconds.
+  </text>
+
+  <!-- Tech Pills -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600">
+    <rect x="64" y="262" width="106" height="30" rx="15" fill="#065F46" stroke="#10B981" stroke-opacity="0.45" />
+    <text x="117" y="281" text-anchor="middle" fill="#D1FAE5">Next.js 16</text>
+
+    <rect x="180" y="262" width="112" height="30" rx="15" fill="#1E293B" stroke="#334155" />
+    <text x="236" y="281" text-anchor="middle" fill="#E2E8F0">TypeScript</text>
+
+    <rect x="302" y="262" width="122" height="30" rx="15" fill="#1E293B" stroke="#334155" />
+    <text x="363" y="281" text-anchor="middle" fill="#E2E8F0">Tailwind v4</text>
+
+    <rect x="434" y="262" width="144" height="30" rx="15" fill="#1E293B" stroke="#F97316" stroke-opacity="0.5" />
+    <text x="506" y="281" text-anchor="middle" fill="#FDBA74">Gemini / OpenAI / NLP</text>
+  </g>
+
+  <!-- Floating Summary Card -->
+  <rect x="730" y="48" width="406" height="148" rx="16" fill="#18181B" stroke="#27272A" stroke-width="1.5" />
+  <rect x="750" y="66" width="104" height="24" rx="12" fill="#064E3B" />
+  <text x="802" y="82" text-anchor="middle" fill="#34D399" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="700">AI SUMMARY</text>
+  <text x="750" y="114" fill="#FAFAFA" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="700">Operating Systems · Process Scheduling</text>
+  <text x="750" y="138" fill="#A1A1AA" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Round Robin assigns a fixed time quantum to each ready process,</text>
+  <text x="750" y="156" fill="#A1A1AA" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">preventing convoy effects and improving interactive responsiveness.</text>
+  <rect x="750" y="170" width="90" height="8" rx="4" fill="#10B981" />
+  <rect x="848" y="170" width="66" height="8" rx="4" fill="#27272A" />
+
+  <!-- Floating Score + Quiz Card -->
+  <rect x="760" y="210" width="376" height="88" rx="16" fill="#18181B" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="808" cy="254" r="24" fill="none" stroke="#27272A" stroke-width="5" />
+  <circle cx="808" cy="254" r="24" fill="none" stroke="#10B981" stroke-width="5" stroke-dasharray="132 150" stroke-linecap="round" transform="rotate(-90 808 254)" />
+  <text x="808" y="259" text-anchor="middle" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="800">5/5</text>
+
+  <text x="848" y="246" fill="#FAFAFA" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="700">Knowledge Check Complete</text>
+  <text x="848" y="268" fill="#A1A1AA" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">100% accuracy · 6-day active study streak</text>
+  <rect x="1056" y="238" width="60" height="28" rx="10" fill="#F97316" fill-opacity="0.18" />
+  <text x="1086" y="256" text-anchor="middle" fill="#FB923C" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="700">+14%</text>
+</svg>
