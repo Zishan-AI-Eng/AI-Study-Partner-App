@@ -15,8 +15,15 @@ describe("server auth utilities", () => {
   });
 
   it("signs and verifies valid session tokens and rejects tampered or expired tokens", () => {
-    const token = createSessionToken("user-42", 3600);
-    expect(verifySessionToken(token)).toEqual({ userId: "user-42" });
+    const token = createSessionToken("user-42", 3600, {
+      email: "user42@example.com",
+      name: "User 42",
+    });
+    expect(verifySessionToken(token)).toEqual({
+      userId: "user-42",
+      email: "user42@example.com",
+      name: "User 42",
+    });
 
     const tampered = `${token.slice(0, -3)}xyz`;
     expect(verifySessionToken(tampered)).toBeNull();

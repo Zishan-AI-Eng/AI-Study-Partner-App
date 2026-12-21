@@ -58,7 +58,8 @@ function LoginForm() {
     try {
       await login(email.trim(), password, rememberMe);
       toast.success("Welcome back!");
-      router.push(safeNext);
+      router.replace(safeNext);
+      router.refresh();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Invalid email or password.");
     } finally {
@@ -71,7 +72,8 @@ function LoginForm() {
     try {
       await login("demo@studyai.app", "demo1234", true);
       toast.success("Signed in to Demo Student account");
-      router.push(safeNext);
+      router.replace(safeNext);
+      router.refresh();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Unable to start demo session.");
     } finally {

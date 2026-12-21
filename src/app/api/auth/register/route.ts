@@ -37,7 +37,10 @@ export async function POST(request: Request) {
       passwordSalt: salt,
       seedSampleData: false,
     });
-    await setSessionCookie(user.id, false);
+    await setSessionCookie(user.id, false, {
+      email: user.email,
+      name: user.name,
+    });
     return NextResponse.json({ user }, { status: 201 });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unable to register account.";

@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
-import { getSessionUserId } from "@/lib/server/auth";
-import { findUserById } from "@/lib/server/db";
+import { getSessionClaims } from "@/lib/server/auth";
+import { ensureSessionUserExists } from "@/lib/server/db";
 
 export async function GET() {
-  const userId = await getSessionUserId();
-  if (!userId) {
+  const claims = await getSessionClaims();
+  if (!claims) {
     return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
   }
-  const user = await findUserById(userId);
+  const user = await ensureSessionUserExists(claims);
   if (!user) {
     return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
   }

@@ -4,7 +4,6 @@ import { ArrowLeft, BarChart3, FileText, Moon, Sparkles, Sun, type LucideIcon } 
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import AuthMobileShell from "./AuthMobileShell";
 import Logo from "@/components/brand/Logo";
 
 const features: Array<[LucideIcon, string, string]> = [
@@ -48,11 +47,13 @@ export default function AuthShell({ children, showBackButton = false }: { childr
       </section>
       <section className="relative flex min-h-[100dvh] items-start justify-center overflow-y-auto bg-[var(--surface)] px-5 py-7 sm:items-center sm:px-12 sm:py-12 lg:h-full lg:min-h-0 lg:items-center lg:overflow-hidden lg:px-[clamp(2rem,6vw,6rem)] lg:py-0">
         <div className="w-full max-w-[420px]">
-          <div className="lg:hidden">
-            <AuthMobileShell>{children}</AuthMobileShell>
-          </div>
-          <div className="hidden w-full flex-col gap-[clamp(.75rem,2vh,1.25rem)] lg:flex lg:[&>*]:m-0 lg:[&>*]:w-full">
-            {children}
+          <div className="flex min-h-dvh min-w-0 w-full flex-col px-0 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-[calc(1rem+env(safe-area-inset-top))] lg:block lg:min-h-0 lg:p-0">
+            <div className="flex flex-col items-center text-center lg:hidden">
+              <Logo />
+            </div>
+            <div className="auth-mobile-content mx-auto flex min-h-0 min-w-0 w-full max-w-[380px] flex-1 flex-col pt-[clamp(1.75rem,6vh,3.5rem)] text-center lg:mx-0 lg:max-w-none lg:gap-[clamp(.75rem,2vh,1.25rem)] lg:pt-0 lg:text-left lg:[&>*]:m-0 lg:[&>*]:w-full">
+              {children}
+            </div>
           </div>
         </div>
       </section>

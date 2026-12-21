@@ -77,7 +77,8 @@ export default function Register() {
     try {
       await register(name.trim(), email.trim(), password);
       toast.success("Account created!");
-      router.push("/dashboard");
+      router.replace("/dashboard");
+      router.refresh();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Unable to create account.");
     } finally {

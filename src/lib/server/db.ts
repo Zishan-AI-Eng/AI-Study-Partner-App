@@ -1,7 +1,8 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
-import { promises as fs } from "node:fs";
+import { accessSync, constants, promises as fs } from "node:fs";
+import os from "node:os";
 import path from "node:path";
-import { DEMO_EMAIL, DEMO_PASSWORD, hashPassword } from "./auth";
+import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_USER_ID, hashPassword } from "./auth";
 import {
   Document,
   Flashcard,
@@ -61,9 +62,27 @@ const EMPTY_DB: DatabaseSchema = {
 
 let dbLock: Promise<unknown> = Promise.resolve();
 
+function isDirWritable(dirPath: string): boolean {
+  try {
+    accessSync(dirPath, constants.W_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function getDbFilePath(): string {
-  const baseDir = process.env.DATA_DIR?.trim() || path.join(process.cwd(), "data");
-  return path.join(baseDir, "studyai.db.json");
+  const configured = process.env.DATA_DIR?.trim();
+  if (configured) {
+    return path.join(configured, "studyai.db.json");
+  }
+  const isServerless = Boolean(
+    process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.NETLIFY,
+  );
+  if (isServerless || !isDirWritable(process.cwd())) {
+    return path.join(os.tmpdir(), "studyai-data", "studyai.db.json");
+  }
+  return path.join(process.cwd(), "data", "studyai.db.json");
 }
 
 function withDbLock<T>(operation: () => Promise<T>): Promise<T> {
@@ -657,7 +676,7 @@ export async function ensureDemoUser(): Promise<User> {
 
     const { hash, salt } = hashPassword(DEMO_PASSWORD);
     const user: StoredUser = {
-      id: `user-${randomUUID()}`,
+      id: DEMO_USER_ID,
       name: "Demo Student",
       email: DEMO_EMAIL,
       notificationsEnabled: true,
@@ -673,6 +692,44 @@ export async function ensureDemoUser(): Promise<User> {
     db.notifications.push(...seeded.notifications);
     await writeDbUnsafe(db);
     return toPublicUser(user);
+  });
+}
+
+/**
+ * Rehydrates an authenticated session user when running on ephemeral/serverless storage.
+ */
+export async function ensureSessionUserExists(claims: {
+  userId: string;
+  email?: string;
+  name?: string;
+}): Promise<User | null> {
+  const existing = await findUserById(claims.userId);
+  if (existing) return existing;
+
+  if (claims.userId === DEMO_USER_ID || claims.email?.toLowerCase() === DEMO_EMAIL) {
+    return ensureDemoUser();
+  }
+
+  if (!claims.email) return null;
+
+  return withDbLock(async () => {
+    const db = await readDbUnsafe();
+    const recheck = db.users.find((u) => u.id === claims.userId);
+    if (recheck) return toPublicUser(recheck);
+
+    const { hash, salt } = hashPassword(randomBytes(16).toString("hex"));
+    const restored: StoredUser = {
+      id: claims.userId,
+      name: claims.name || claims.email!.split("@")[0] || "Student",
+      email: claims.email!.toLowerCase(),
+      notificationsEnabled: true,
+      createdAt: new Date().toISOString(),
+      passwordHash: hash,
+      passwordSalt: salt,
+    };
+    db.users.push(restored);
+    await writeDbUnsafe(db);
+    return toPublicUser(restored);
   });
 }
 
